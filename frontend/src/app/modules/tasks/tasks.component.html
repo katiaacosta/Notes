@@ -1,0 +1,62 @@
+<div class="container">
+  @if (!loading && tasks.length === 0 ) {
+  <app-empty-state
+    [title]="areTasksActive ? 'notas' : 'notas archivadas'"
+  ></app-empty-state>
+  }@else { @for (task of tasks; track task.id) {
+  <mat-card class="card" [ngClass]="{ isCompleted: task.completed }">
+    <mat-card-content
+      class="card-content"
+      [ngClass]="{ isCompleted: task.completed }"
+    >
+      <div class="content">
+        <div class="task">
+          <mat-checkbox
+            [checked]="task.completed"
+            [disabled]="!task.active"
+            (change)="toggleStateTask(task)"
+          >
+          </mat-checkbox>
+          <div class="task-text">{{ task.content }}</div>
+        </div>
+        <div class="tags">
+          @if (task.tags) {
+          <mat-chip-set>
+            @for (tag of task.tags; track tag.id) {
+            <mat-chip color="primary">{{ tag.name | titlecase }}</mat-chip>
+            }
+          </mat-chip-set>
+          }
+        </div>
+      </div>
+      <div class="action-buttons">
+        <button mat-icon-button (click)="openCreateEditTaskDialog(true, task)">
+          <mat-icon>edit</mat-icon>
+        </button>
+        @if (areTasksActive) {
+        <button mat-icon-button (click)="archiveTask(task)">
+          <mat-icon>archive</mat-icon>
+        </button>
+        }@else {
+        <button mat-icon-button (click)="archiveTask(task)">
+          <mat-icon>unarchive</mat-icon>
+        </button>
+        }
+        <button mat-icon-button color="warn" (click)="deleteTask(task)">
+          <mat-icon>delete</mat-icon>
+        </button>
+      </div>
+    </mat-card-content>
+  </mat-card>
+  } } @if (areTasksActive) {
+  <button
+    mat-fab
+    extended
+    class="add-button"
+    (click)="openCreateEditTaskDialog(false)"
+  >
+    <mat-icon>add</mat-icon>
+    Crear Nota
+  </button>
+  }
+</div>

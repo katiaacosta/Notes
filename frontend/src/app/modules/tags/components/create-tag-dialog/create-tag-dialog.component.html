@@ -1,0 +1,25 @@
+<h2 mat-dialog-title>{{ data.edit ? "Editar" : "Nueva" }} etiqueta</h2>
+<mat-dialog-content>
+  <form [formGroup]="newTagForm" class="form">
+    <mat-form-field appearance="outline">
+      <mat-label>Etiqueta</mat-label>
+      <input
+        formControlName="name"
+        matInput
+        placeholder="Ingresar etiqueta..."
+      />
+    </mat-form-field>
+  </form>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <button mat-button mat-dialog-close>Cancelar</button>
+  <button
+    mat-button
+    [mat-dialog-close]="true"
+    [disabled]="!newTagForm.valid"
+    (click)="createEditTag()"
+    color="primary"
+  >
+    {{ data.edit ? "Guardar" : "Crear" }}
+  </button>
+</mat-dialog-actions>

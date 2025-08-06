@@ -1,0 +1,16 @@
+.empty-state {
+  text-align: center;
+  margin-top: 25vh;
+}
+
+.empty-state p {
+  font-size: 18px;
+  color: #888;
+}
+
+mat-icon {
+  font-size: 72px;
+  height: 80px;
+  width: 80px;
+  color: #888;
+}

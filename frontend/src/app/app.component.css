@@ -1,0 +1,29 @@
+.sidenav-container {
+  height: 100vh;
+}
+
+.sidenav {
+  width: 200px;
+}
+
+.title {
+  padding: 16px 16px 0px 16px;
+}
+
+.toolbar-title {
+  margin-left: 16px;
+}
+
+main {
+  padding: 16px;
+  background-color: #f8fafc;
+  height: calc(100vh - 96px);
+  overflow-y: auto;
+}
+
+@media (max-width: 599px) {
+  .main {
+    height: calc(100vh - 88px);
+    overflow-y: auto;
+  }
+}

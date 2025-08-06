@@ -1,0 +1,69 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.container.loading {
+  justify-content: center;
+  height: 100%;
+}
+
+.card.isCompleted {
+  background-color: #e0e0e0;
+}
+
+.card.isCompleted .task {
+  text-decoration: line-through;
+}
+
+.card-content {
+  display: flex;
+  gap: 16px;
+}
+
+.card-content .action-buttons {
+  margin-left: auto;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.task {
+  display: flex;
+  min-height: 48px;
+}
+
+.task-text {
+  padding-top: 8px;
+  padding-left: 8px;
+}
+
+.tags {
+  padding-left: 8px;
+  margin-top: auto;
+}
+
+.action-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.add-button {
+  position: fixed;
+  bottom: 16px;
+  right: 16px;
+}
+
+.spinner {
+  align-self: center;
+}
+
+.empty-state {
+  align-self: center;
+  justify-self: center;
+}

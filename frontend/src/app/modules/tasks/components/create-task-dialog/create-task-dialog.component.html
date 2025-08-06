@@ -1,0 +1,46 @@
+<h2 mat-dialog-title>{{ data.edit ? "Editar" : "Nueva" }} nota</h2>
+<mat-dialog-content>
+  <form [formGroup]="newTaskForm" class="form">
+    <mat-form-field appearance="outline">
+      <mat-label>Nota</mat-label>
+      <input
+        formControlName="content"
+        matInput
+        placeholder="Ingresar nota..."
+      />
+    </mat-form-field>
+    <mat-form-field appearance="outline">
+      <mat-label>Etiquetas</mat-label>
+      <mat-select formControlName="tags" multiple [compareWith]="compareTags">
+        <mat-select-trigger>
+          {{newTaskForm.controls['tags'].value?.[0]?.name || ''}}
+          @if ((newTaskForm.controls['tags'].value?.length || 0) > 1) {
+          <span class="additional-selection">
+            (+{{ (newTaskForm.controls["tags"].value?.length || 0) - 1 }}
+            {{
+              newTaskForm.controls["tags"].value?.length === 2
+                ? "otro"
+                : "otros"
+            }})
+          </span>
+          }
+        </mat-select-trigger>
+        @for (tag of allTags; track tag.id) {
+        <mat-option [value]="tag">{{ tag.name }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+  </form>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <button mat-button mat-dialog-close>Cancelar</button>
+  <button
+    mat-button
+    [mat-dialog-close]="true"
+    [disabled]="!newTaskForm.valid"
+    (click)="createEditTask()"
+    color="primary"
+  >
+    {{ data.edit ? "Guardar" : "Crear" }}
+  </button>
+</mat-dialog-actions>

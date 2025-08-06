@@ -1,0 +1,29 @@
+<div class="container">
+  @if (!loading && tags.length === 0) {
+  <app-empty-state title="etiquetas"></app-empty-state>
+  }@else { @for (tag of tags; track tag.id) {
+  <mat-card class="card">
+    <mat-card-content class="card-content">
+      <mat-icon>label</mat-icon>
+      {{ tag.name | titlecase }}
+      <div class="action-buttons">
+        <button mat-icon-button (click)="openCreateEditTagDialog(true, tag)">
+          <mat-icon>edit</mat-icon>
+        </button>
+        <button mat-icon-button color="warn" (click)="deleteTag(tag)">
+          <mat-icon>delete</mat-icon>
+        </button>
+      </div>
+    </mat-card-content>
+  </mat-card>
+  } }
+  <button
+    mat-fab
+    extended
+    class="add-button"
+    (click)="openCreateEditTagDialog(false)"
+  >
+    <mat-icon>add</mat-icon>
+    Crear Etiqueta
+  </button>
+</div>

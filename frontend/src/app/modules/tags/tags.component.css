@@ -1,0 +1,26 @@
+.main-container {
+  display: flex;
+  justify-content: center;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.card-content {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+
+.card-content .action-buttons {
+  margin-left: auto;
+}
+
+.add-button {
+  position: fixed;
+  bottom: 16px;
+  right: 16px;
+}
